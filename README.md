@@ -40,14 +40,48 @@ See Microsoft's [PowerShell execution policy documentation](https://learn.micros
 
 ## What gets installed
 
-| Area | Software |
-| --- | --- |
-| AI and coding | Official ChatGPT for Windows (includes Codex), Codex CLI, Google Antigravity, Claude app and CLI, GitHub Copilot app and CLI, LM Studio, Foundry Local |
-| Development | Visual Studio Code, Visual Studio Code Insiders, .NET 10 SDK, .NET 11 SDK, Git, GitHub Desktop, NVM for Windows, NuGet, PowerShell, Oh My Posh, SQLiteStudio |
-| System and utilities | Docker Desktop, 7-Zip, PowerToys, Microsoft Edge Dev, Windows Terminal |
-| Productivity | RescueTime, Discord, Slack, Proton Pass, Spotify |
+### AI and coding
 
-The ChatGPT entry uses OpenAI's official Microsoft Store package. Codex is also available separately as the Codex CLI.
+- ChatGPT for Windows (official package; includes Codex)
+- Codex CLI
+- Google Antigravity
+- Claude App
+- Claude CLI
+- GitHub Copilot App
+- GitHub Copilot CLI
+- LM Studio
+- Foundry Local
+
+### Development
+
+- Visual Studio Code
+- Visual Studio Code Insiders
+- .NET 10 SDK
+- .NET 11 SDK
+- Git
+- GitHub Desktop
+- NVM for Windows
+- NuGet
+- PowerShell
+- Oh My Posh
+- SQLiteStudio
+
+### System and utilities
+
+- Docker Desktop
+- 7-Zip
+- PowerToys
+- Microsoft Edge Dev
+- Windows Terminal
+
+### Productivity
+
+- RescueTime
+- Discord
+- Slack
+- Proton Pass
+- Spotify
+
 The configuration also enables Windows Developer Mode.
 
 ## Customize the setup
