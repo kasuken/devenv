@@ -1,107 +1,92 @@
-# 🚀 Automated Dev Environment Setup with Winget
+# devenv
 
-[![License](https://img.shields.io/github/license/kasuken/devenv)](LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/kasuken/devenv)](https://github.com/kasuken/devenv/graphs/contributors)
-[![Stars](https://img.shields.io/github/stars/kasuken/devenv?style=social)](https://github.com/kasuken/devenv/stargazers)
+**A repeatable Windows developer setup, powered by WinGet and PowerShell.**
 
-If you find this project helpful, please give it a ⭐️!
+[![License](https://img.shields.io/github/license/kasuken/devenv?style=flat-square)](LICENSE)
 
-## Table of Contents
+Set up a Windows workstation with a curated collection of development tools and everyday apps. The desired software is defined in WinGet Configuration, so you can review or customize it before applying.
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Customization](#customization)
-- [Included Software](#included-software)
+> [!WARNING]
+> `setup.ps1` deletes and downloads `winget-config.yaml` and `post-install.ps1` from the repository's `main` branch, then applies and runs them. Review the `main`-branch versions first; local edits to those files will be overwritten.
 
-## Introduction
+## Quick start
 
-Setting up a development environment can be time-consuming and error-prone. This project automates the process using [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/), ensuring a consistent and efficient setup for both virtual machines and laptops.
+### Requirements
 
-## Features
+- Windows 10 or later
+- Git and a current version of WinGet (provided by App Installer)
+- Internet access
+- Administrator privileges when requested by WinGet
 
-- **Automated Installation**: Installs essential development tools and applications.
-- **Customizable Configurations**: Easily modify the setup to include additional tools or settings.
-- **Cross-Platform Support**: Works seamlessly on both virtual machines and physical laptops.
-
-## Prerequisites
-
-- **Operating System**: Windows 10 or later.
-- **Administrator Privileges**: Required for installing software.
-- **Internet Connection**: Necessary for downloading packages.
-
-## Installation
-
-1. **Clone the Repository**:
-
-   ```bash
-   git clone https://github.com/kasuken/devenv.git
-   cd devenv
-    ```
-
-2.	Run the Setup Script:
-Open PowerShell with administrative privileges and execute:
+Clone the repository, set a per-user PowerShell execution policy, and run the setup:
 
 ```powershell
+git clone https://github.com/kasuken/devenv.git
+Set-Location devenv
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 .\setup.ps1
 ```
 
-This script will install all the applications and tools specified in the winget-config.yaml file.
+`RemoteSigned` allows locally created scripts to run and requires downloaded scripts to be signed. The `CurrentUser` scope avoids changing the policy for other users or the whole machine. Confirm the prompt when asked.
 
-## Usage
+To inspect the effective policies:
 
-After installation, your development environment will be equipped with all the necessary tools. You can start your development workflow immediately.
+```powershell
+Get-ExecutionPolicy -List
+```
 
-## Customization
+If `MachinePolicy` or `UserPolicy` is enforced by your organization, follow its guidance rather than trying to bypass it.
+See Microsoft's [PowerShell execution policy documentation](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies) for details.
 
-To customize the setup:
-- Modify winget-config.yaml: Add or remove packages as needed. Refer to the Winget Package Search to find package identifiers. (https://winstall.app/)
-- Post-Installation Script: Edit post-install.ps1 to include any additional configuration or setup commands.
+## What gets installed
 
-## Included Software
+| Area | Software |
+| --- | --- |
+| AI and coding | Official ChatGPT for Windows (includes Codex), Codex CLI, Google Antigravity, Claude app and CLI, GitHub Copilot app and CLI, LM Studio, Foundry Local |
+| Development | Visual Studio Code, Visual Studio Code Insiders, .NET 10 SDK, .NET 11 SDK, Git, GitHub Desktop, NVM for Windows, NuGet, PowerShell, Oh My Posh, SQLiteStudio |
+| System and utilities | Docker Desktop, 7-Zip, PowerToys, Microsoft Edge Dev, Windows Terminal |
+| Productivity | RescueTime, Discord, Slack, Proton Pass, Spotify |
 
-The following software is automatically installed:
+The ChatGPT entry uses OpenAI's official Microsoft Store package. Codex is also available separately as the Codex CLI.
+The configuration also enables Windows Developer Mode.
 
-**Development Tools**:
-- Visual Studio 2022 Professional
-- Visual Studio Code
-- Visual Studio Code Insiders
-- .NET Core 9 SDK
-- Git
-- GitHub Desktop
-- JetBrains Rider
-- SQL Server Management Studio (SSMS)
-- SQLiteStudio
-- NuGet
-- Microsoft DevTunnels
-- Microsoft DevProxy
+## Customize the setup
 
-**Development Utilities**:
-- Docker Desktop
-- NVM for Windows
-- RedisInsight
-- Postman
-- Oh My Posh
-- PowerToys
-- TreeSize
-- Sysinternals
-- Windows Terminal
-- Microsoft PowerShell
-- 7-Zip
+Edit [`winget-config.yaml`](winget-config.yaml) to add or remove packages. Find package identifiers with:
 
-**Browsers**:
-- Firefox Developer Edition
-- Firefox
-- Microsoft Edge Dev
+```powershell
+winget search --id <package-id> --exact
+```
 
-**Productivity & Miscellaneous**:
-- Notion
-- ShareX
-- GIMP
-- Discord
-- Slack
-- NordPass
-- LM Studio
-- Spotify
+To apply your local configuration without refreshing it from `main`:
+
+```powershell
+winget configure --file .\winget-config.yaml
+```
+
+The [`post-install.ps1`](post-install.ps1) script selects the NVM-managed Node.js LTS version and configures PSReadLine in your PowerShell profile. Review and run it separately if needed:
+
+```powershell
+.\post-install.ps1
+```
+
+`workloads.vsconfig` contains an optional Visual Studio workload list; it is not applied by the WinGet configuration. `winget-config_v2026.yaml` is a dated snapshot, not the active configuration.
+
+## Repository files
+
+| File | Purpose |
+| --- | --- |
+| `winget-config.yaml` | WinGet desired state for Developer Mode and installed packages |
+| `setup.ps1` | Refreshes the active configuration and post-install script from `main`, then runs them |
+| `post-install.ps1` | Applies additional PowerShell and Node.js setup |
+| `workloads.vsconfig` | Optional Visual Studio workload selection |
+
+## Validate
+
+Validate the WinGet configuration before applying changes:
+
+```powershell
+winget configure validate --file .\winget-config.yaml
+```
+
+See the [WinGet Configuration documentation](https://learn.microsoft.com/windows/package-manager/configuration/) for details.

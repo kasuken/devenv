@@ -5,18 +5,18 @@ properties:
     - resource: Microsoft.Windows.Developer/DeveloperMode
       directives:
         description: Enable Developer Mode
-        allowPrerelease: false
+        allowPrerelease: true
       settings:
         Ensure: Present
   
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: chatgpt
       directives:
-        description: Install ChatGPT
+        description: Install ChatGPT (includes Codex)
         allowPrerelease: false
       settings:
-        id: lencx.ChatGPT
-        source: winget
+        id: 9PLM9XGG6VKS
+        source: msstore
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: vscodePackage
@@ -46,30 +46,48 @@ properties:
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: kirodev
+      id: codex
       directives:
-        description: Install Kiro
+        description: Install Codex CLI
         allowPrerelease: false
       settings:
-        id: Amazon.Kiro
+        id: OpenAI.Codex
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: opencode
+      id: claudeApp
       directives:
-        description: Install OpenCode
+        description: Install Claude App
         allowPrerelease: false
       settings:
-        id: SST.OpenCodeDesktop
+        id: Anthropic.Claude
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: postmanPackage
+      id: claudeCli
       directives:
-        description: Install Postman
+        description: Install Claude CLI
         allowPrerelease: false
       settings:
-        id: Postman.Postman
+        id: Anthropic.ClaudeCode
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: githubCopilotApp
+      directives:
+        description: Install GitHub Copilot App
+        allowPrerelease: false
+      settings:
+        id: GitHub.CopilotApp
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: githubCopilotCli
+      directives:
+        description: Install GitHub Copilot CLI
+        allowPrerelease: false
+      settings:
+        id: GitHub.Copilot
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -79,6 +97,15 @@ properties:
         allowPrerelease: false
       settings:
         id: Microsoft.DotNet.SDK.10
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: dotnetCore11
+      directives:
+        description: Install .NET 11 SDK
+        allowPrerelease: false
+      settings:
+        id: Microsoft.DotNet.SDK.11
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -98,35 +125,11 @@ properties:
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: gitKraken
-      directives:
-        description: Install GitKraken
-      settings:
-        id: Axosoft.GitKraken
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: nvmPackage
       directives:
         description: Install NVM for Windows
       settings:
         id: CoreyButler.NVMforWindows
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: redisInsightPackage
-      directives:
-        description: Install RedisInsight
-      settings:
-        id: XP8K1GHCB0F1R2
-        source: msstore
-    
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: sqlServerManagementStudioPackage
-      directives:
-        description: Install Microsoft SQL Server Management Studio (SSMS)
-      settings:
-        id: Microsoft.SQLServerManagementStudio
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -145,15 +148,6 @@ properties:
         allowPrerelease: false
       settings:
         id: RescueTime.DesktopApp
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: notionPackage
-      directives:
-        description: Install Notion
-        allowPrerelease: false
-      settings:
-        id: Notion.Notion
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -211,15 +205,6 @@ properties:
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: jetbrainsRiderPackage
-      directives:
-        description: Install JetBrains Rider
-        allowPrerelease: false
-      settings:
-        id: JetBrains.Rider
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: edgeDevPackage
       directives:
         description: Install Edge Dev
@@ -256,21 +241,12 @@ properties:
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: nordPassPackage
+      id: protonPass
       directives:
-        description: Install Nordpass
+        description: Install Proton Pass
         allowPrerelease: false
       settings:
-        id: NordSecurity.NordPass
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      id: nordVPN
-      directives:
-        description: Install NordVPN
-        allowPrerelease: false
-      settings:
-        id: NordSecurity.NordVPN
+        id: Proton.ProtonPass
         source: winget
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
